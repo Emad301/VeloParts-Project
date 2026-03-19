@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VeloParts - Cart</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="header" id="header"></header>
+
+    <main class="container">
+      <section class="page">
+        <div class="row" style="justify-content:space-between; margin-bottom:14px;">
+          <div>
+            <h1 style="margin:0; font-size:30px;">Your Cart</h1>
+            <p class="subtitle" style="margin:6px 0 0;">Add, remove, and adjust quantities with smooth UI updates.</p>
+          </div>
+          <div class="pill" id="cartTotalPill">Total items: —</div>
+        </div>
+
+        <div class="grid" id="cartItems" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/pages/cart.js"></script>
+  </body>
+</html>
+

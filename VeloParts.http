@@ -1,0 +1,352 @@
+@VeloParts_HostAddress = http://localhost:5258
+
+POST {{VeloParts_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "demo_user",
+  "email": "demo_user@example.com",
+  "password": "DemoPassword!123",
+  "roleName": "User"
+}
+
+###
+
+POST {{VeloParts_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "usernameOrEmail": "demo_user",
+  "password": "DemoPassword!123"
+}
+
+###
+
+POST {{VeloParts_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "categoryName": "Bikes",
+  "description": "Bike parts and accessories",
+  "imageUrl": "https://example.com/bikes.png",
+  "parentCategoryId": null
+}
+
+###
+
+GET {{VeloParts_HostAddress}}/api/categories
+Accept: application/json
+
+###
+
+GET {{VeloParts_HostAddress}}/api/categories/nested
+Accept: application/json
+
+###
+
+PUT {{VeloParts_HostAddress}}/api/categories/1
+Content-Type: application/json
+
+{
+  "categoryName": "Bikes & Components",
+  "description": "Updated description",
+  "imageUrl": "https://example.com/bikes2.png",
+  "parentCategoryId": null
+}
+
+###
+
+DELETE {{VeloParts_HostAddress}}/api/categories/1
+Accept: application/json
+
+###
+
+POST {{VeloParts_HostAddress}}/api/suppliers
+Content-Type: application/json
+
+{
+  "supplierName": "FastParts Ltd.",
+  "contactPerson": "John Smith",
+  "email": "john@fastparts.example",
+  "phone": "+15551234567",
+  "address": "Example street 1, City",
+  "taxNumber": "TAX-12345"
+}
+
+###
+
+POST {{VeloParts_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "productName": "Road Bike Chain",
+  "sku": "CHAIN-10-ROAD",
+  "partNumber": "RB-CHAIN-10",
+  "description": "10-speed road bike chain",
+  "unitPrice": 19.99,
+  "costPrice": 9.50,
+  "imageUrl": "https://example.com/chains/chain.png",
+  "categoryId": 1,
+  "supplierId": 1
+}
+
+###
+
+GET {{VeloParts_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+GET {{VeloParts_HostAddress}}/api/products/1
+Accept: application/json
+
+###
+
+POST {{VeloParts_HostAddress}}/api/suppliers/1/products/link
+Content-Type: application/json
+
+{
+  "productIds": [1]
+}
+
+###
+
+PUT {{VeloParts_HostAddress}}/api/products/1
+Content-Type: application/json
+
+{
+  "productName": "Road Bike Chain (Updated)",
+  "sku": "CHAIN-10-ROAD-NEW",
+  "partNumber": "RB-CHAIN-10-NEW",
+  "description": "Updated chain description",
+  "unitPrice": 21.99,
+  "costPrice": 10.50,
+  "imageUrl": "https://example.com/chains/chain2.png",
+  "categoryId": 1,
+  "supplierId": 1,
+  "isActive": true
+}
+
+###
+
+DELETE {{VeloParts_HostAddress}}/api/products/1
+Accept: application/json
+
+###
+
+POST {{VeloParts_HostAddress}}/api/carbrands
+Content-Type: application/json
+
+{
+  "brandName": "Yamaha",
+  "country": "Japan",
+  "logoUrl": "https://example.com/brands/yamaha.png"
+}
+
+###
+
+POST {{VeloParts_HostAddress}}/api/carmodels
+Content-Type: application/json
+
+{
+  "brandId": 1,
+  "modelName": "MT-07",
+  "yearStart": 2018,
+  "yearEnd": 2020,
+  "engineCode": "EU-700",
+  "engineType": "I4",
+  "capacity": 689.0
+}
+
+###
+
+POST {{VeloParts_HostAddress}}/api/carmodels/1/compatible-parts
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "notes": "Compatible with stock parts"
+}
+
+###
+
+GET {{VeloParts_HostAddress}}/api/carmodels/1/compatible-parts
+Accept: application/json
+
+###
+
+POST {{VeloParts_HostAddress}}/api/warehouses
+Content-Type: application/json
+
+{
+  "warehouseName": "Main Warehouse",
+  "location": "City Center"
+}
+
+###
+
+POST {{VeloParts_HostAddress}}/api/inventory/adjust
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "warehouseId": 1,
+  "quantity": 100,
+  "transactionType": "INCREASE",
+  "referenceId": "PO-1001",
+  "notes": "Initial stock"
+}
+
+###
+
+POST {{VeloParts_HostAddress}}/api/inventory/adjust
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "warehouseId": 1,
+  "quantity": 10,
+  "transactionType": "DECREASE",
+  "referenceId": "SALE-5001",
+  "notes": "Shipment"
+}
+
+###
+
+GET {{VeloParts_HostAddress}}/api/inventories/1/1
+Accept: application/json
+
+###
+
+POST {{VeloParts_HostAddress}}/api/users/1/cart/items
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+###
+
+GET {{VeloParts_HostAddress}}/api/users/1/cart
+Accept: application/json
+
+###
+
+PUT {{VeloParts_HostAddress}}/api/users/1/cart/items/1
+Content-Type: application/json
+
+{
+  "quantity": 5
+}
+
+###
+
+DELETE {{VeloParts_HostAddress}}/api/users/1/cart/items/1
+Accept: application/json
+
+###
+
+POST {{VeloParts_HostAddress}}/api/suppliers/1/delivery-orders
+Content-Type: application/json
+
+{
+  "orderDate": null,
+  "status": "Pending",
+  "details": [
+    {
+      "productId": 1,
+      "quantity": 20,
+      "unitCost": 8.99
+    }
+  ]
+}
+
+###
+
+GET {{VeloParts_HostAddress}}/api/suppliers/1/delivery-orders
+Accept: application/json
+
+###
+
+PUT {{VeloParts_HostAddress}}/api/delivery-orders/1/status
+Content-Type: application/json
+
+{
+  "status": "Shipped"
+}
+
+###
+
+GET {{VeloParts_HostAddress}}/api/delivery-orders/1
+Accept: application/json
+
+###
+
+POST {{VeloParts_HostAddress}}/api/users/1/products/1/reviews
+Content-Type: application/json
+
+{
+  "rating": 5,
+  "comment": "Great product!"
+}
+
+###
+
+GET {{VeloParts_HostAddress}}/api/users/1/products/1/reviews
+Accept: application/json
+
+###
+
+GET {{VeloParts_HostAddress}}/api/order-statuses
+Accept: application/json
+
+###
+
+POST {{VeloParts_HostAddress}}/api/users/1/orders/from-cart
+Content-Type: application/json
+
+{
+  "shippingAddress": "123 Main St, City"
+}
+
+###
+
+GET {{VeloParts_HostAddress}}/api/users/1/orders
+Accept: application/json
+
+###
+
+PUT {{VeloParts_HostAddress}}/api/orders/1/status
+Content-Type: application/json
+
+{
+  "statusId": 1
+}
+
+###
+
+POST {{VeloParts_HostAddress}}/api/orders/1/payments
+Content-Type: application/json
+
+{
+  "amount": 50.00,
+  "paymentMethodName": "Cash",
+  "status": "SUCCESS",
+  "transactionRef": "CASH-REF-1",
+  "notes": "Order paid by customer",
+  "paymentDate": null
+}
+
+###
+
+POST {{VeloParts_HostAddress}}/api/orders/1/invoices/generate
+Content-Type: application/json
+
+{
+  "taxRate": 0,
+  "generatedBy": "System",
+  "userId": 1
+}
+
+###

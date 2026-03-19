@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VeloParts - Products</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="header" id="header"></header>
+
+    <main class="container">
+      <section class="page">
+        <div class="row" style="justify-content:space-between; margin-bottom:14px;">
+          <div>
+            <h1 style="margin:0; font-size:30px;">Products</h1>
+            <p class="subtitle" style="margin:6px 0 0;">Hover cards reveal details. Add items to your cart in one click.</p>
+          </div>
+        </div>
+
+        <div class="grid" id="productGrid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/pages/products.js"></script>
+  </body>
+</html>
+

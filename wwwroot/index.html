@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VeloParts - Home</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="header" id="header"></header>
+
+    <main class="container">
+      <section class="page">
+        <div class="hero">
+          <div class="hero-card">
+            <h1 class="title">Find the right car parts, fast.</h1>
+            <p class="subtitle">Modern browsing, smooth carts, and clean backend integration.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="/products.html">Browse Products</a>
+              <a class="btn" href="/cart.html">Go to Cart</a>
+            </div>
+            <div class="hr"></div>
+            <div class="row">
+              <div class="pill">Secure JWT Auth</div>
+              <div class="pill">Nested Categories</div>
+              <div class="pill">Inventory Logging</div>
+            </div>
+          </div>
+
+          <aside class="hero-side">
+            <h2 class="section-title" style="margin-top:0;">Featured Car Brands</h2>
+            <div class="carousel" aria-label="Featured car brands carousel">
+              <div class="carousel-track" id="brandTrack"></div>
+            </div>
+            <p class="hint" style="margin-top:12px;">
+              Logos & models update from backend when available.
+            </p>
+          </aside>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Featured Parts</h2>
+          <div class="grid" id="featuredProducts"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/pages/home.js"></script>
+  </body>
+</html>
+
